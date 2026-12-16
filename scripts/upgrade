@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2034,SC2155,SC2016,SC1091
+#
 
 #=================================================
 # IMPORT GENERIC HELPERS
@@ -63,6 +67,7 @@ ynh_script_progression "Upgrading source files..."
 
 ynh_safe_rm "$install_dir"
 ynh_setup_source --source_id="immich_prebuilt_$YNH_DEBIAN_VERSION" --dest_dir="$install_dir"
+ynh_setup_source --source_id="ffmpeg" --dest_dir="$install_dir/ffmpeg"
 mynh_install_geodata
 
 #=================================================

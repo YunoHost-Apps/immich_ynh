@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2034,SC2155,SC2016,SC1091,SC2154
+#
 
 #=================================================
 # COMMON VARIABLES AND CUSTOM HELPERS
@@ -38,7 +42,7 @@ mynh_install_geodata() {
 
 	# Create the temporary directory
 	tempdir="$(mktemp -d)"
-	cd "$tempdir"
+	cd "$tempdir" || exit
 
 	# Download files
 	curl -LO "https://download.geonames.org/export/dump/admin1CodesASCII.txt" 2>&1
@@ -62,7 +66,7 @@ mynh_install_geodata() {
 	date --iso-8601=seconds | tr -d "\n" > "$app_dir/geodata/geodata-date.txt"
 
 	# Cleanup
-	cd -
+	cd - || exit
 	ynh_safe_rm "$tempdir"
 }
 
@@ -96,7 +100,7 @@ myynh_execute_psql_as_root() {
 		database="--dbname=$database"
 	fi
 
-	LC_ALL=C sudo --user=postgres PGUSER=postgres PGPASSWORD="$(cat $PSQL_ROOT_PWD_FILE)" \
+	LC_ALL=C sudo --user=postgres PGUSER=postgres PGPASSWORD="$(cat "$PSQL_ROOT_PWD_FILE")" \
 		psql "$cluster" $options "$database" "$sql"
 }
 
@@ -318,7 +322,7 @@ myynh_dump_psql_db() {
 	ynh_handle_getopts_args "$@"
 	cluster="${cluster:-$db_cluster}"
 
-	sudo --user=postgres PGUSER=postgres PGPASSWORD="$(cat $PSQL_ROOT_PWD_FILE)" pg_dump --cluster="$cluster" --dbname="$app" > db.sql
+	sudo --user=postgres PGUSER=postgres PGPASSWORD="$(cat "$PSQL_ROOT_PWD_FILE")" pg_dump --cluster="$cluster" --dbname="$app" > db.sql
 }
 
 # Restore the database
@@ -359,6 +363,7 @@ myynh_set_permissions() {
 	chmod -R o-rwx "$install_dir"
 
 	files_list=(
+		"$install_dir/ffmpeg"
 		"$app_dir/start.sh"
 		"$app_dir/bin/start.sh"
 		"$app_dir/machine-learning/start.sh"
@@ -368,6 +373,9 @@ myynh_set_permissions() {
 		if [ -f "$file" ]
 		then
 			chmod +x "$file"
+		elif [ -d "$file" ]
+		then
+			find "$file" -type f -exec chmod +x {} \;
 		fi
 	done
 
@@ -384,13 +392,14 @@ myynh_set_permissions() {
 	chown -R "$app:" "/var/log/$app"
 	chmod u=rw,g=r,o= "/var/log/$app"
 
-	# Upgade user groups
-	if [ -n "$(getent group video)" ]
-	then
-		adduser --quiet "$app" video 2>&1
-	fi
-	if [ -n "$(getent group render)" ]
-	then
-		adduser --quiet "$app" render 2>&1
-	fi
+	# Upgade user groupsgroups_list=(
+		"video"
+		"render"
+	)
+	for group in "${groups_list[@]}"; do
+		if [ -n "$(getent group "$group")" ]
+		then
+			adduser --quiet "$app" "$group" 2>&1
+		fi
+	done
 }
