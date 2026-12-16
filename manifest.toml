@@ -132,14 +132,6 @@ ram.runtime = "2G"
 	fi
 	"""
 
-	[resources.apt.extras.jellyfin-ffmpeg]
-	# Version https://github.com/immich-app/immich/blob/main/mise.toml#L31
-	repo = "deb https://repo.jellyfin.org/debian __YNH_DEBIAN_VERSION__ main"
-	key = "https://repo.jellyfin.org/jellyfin_team.gpg.key"
-	packages = [
-		"jellyfin-ffmpeg8"
-	]
-
 	[resources.database]
 	type = "postgresql"
 
