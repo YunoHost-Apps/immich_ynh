@@ -392,7 +392,8 @@ myynh_set_permissions() {
 	chown -R "$app:" "/var/log/$app"
 	chmod u=rw,g=r,o= "/var/log/$app"
 
-	# Upgade user groupsgroups_list=(
+	# Upgade user groups
+	groups_list=(
 		"video"
 		"render"
 	)
