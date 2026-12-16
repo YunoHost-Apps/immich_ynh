@@ -127,7 +127,7 @@ ram.runtime = "2G"
 	repo = "deb https://repo.jellyfin.org/debian __YNH_DEBIAN_VERSION__ main"
 	key = "https://repo.jellyfin.org/jellyfin_team.gpg.key"
 	packages = [
-		"jellyfin-ffmpeg7"
+		"jellyfin-ffmpeg8"
 	]
 
 	[resources.database]

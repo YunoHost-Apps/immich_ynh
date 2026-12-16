@@ -121,7 +121,7 @@ jobs:
           - urls & sha256 \`immich_prebuilt_bookworm\` / \`immich_prebuilt_trixie\` (amd64 + arm64)
 
           Before merging, please have a look at:
-          - \`[resources.sources.vchord]\`: https://github.com/immich-app/base-images/blob/main/postgres/versions.yaml and https://github.com/immich-app/base-images/blob/main/postgres/versions.yaml#L9
+          - \`[resources.sources.vchord]\`: https://github.com/immich-app/immich/blob/main/server/src/constants.ts#L24 and https://github.com/immich-app/base-images/blob/main/postgres/versions.yaml#L9
           - \`[resources.apt.extras.jellyfin-ffmpeg]\`: https://github.com/immich-app/immich/blob/main/mise.toml#L31
           ")
 
