@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC1091,SC2154,SC2034
+#
 
 #=================================================
 # IMPORT GENERIC HELPERS

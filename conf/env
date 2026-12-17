@@ -28,6 +28,10 @@ IMMICH_THIRD_PARTY_BUG_FEATURE_URL=https://github.com/YunoHost-Apps/immich_ynh/i
 ## Vips
 LD_LIBRARY_PATH=__INSTALL_DIR__/vips/lib
 
+## ffmpeg
+FFMPEG_PATH=__INSTALL_DIR__/jellyfin-ffmpeg/ffmpeg
+FPROBE_PATH=__INSTALL_DIR__/jellyfin-ffmpeg/ffprobe
+
 ## Machine Learning
 MACHINE_LEARNING_PORT=__PORT_MACHINELEARNING__
 MACHINE_LEARNING_CACHE_FOLDER=__INSTALL_DIR__/immich/.cache_ml
