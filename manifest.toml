@@ -7,7 +7,7 @@ name = "Immich"
 description.en = "Photo and video backup solution directly from your mobile phone"
 description.fr = "Sauvegarde de photos et de vidéos directement depuis votre mobile"
 
-version = "3.4.3~ynh1"
+version = "3.4.3-2~ynh1"
 
 maintainers = ["ewilly"]
 
@@ -45,18 +45,18 @@ ram.runtime = "2G"
 	[resources.sources]
 
 	[resources.sources.immich_prebuilt_bookworm]
-	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3/immich-v3.4.3-bookworm-amd64.tar.gz"
-	amd64.sha256 = "5a55515e9d50482f90835b165a32d0360056b0d12298f80688ff932be2a5117a"
-	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3/immich-v3.4.3-bookworm-arm64.tar.gz"
-	arm64.sha256 = "107f1b4ae91c0b166df855a0538134d70c844dd0c4845e128979d72c8769230d"
+	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3-2/immich-v3.4.3-2-bookworm-amd64.tar.gz"
+	amd64.sha256 = "fb45639d65f5574a046d8df6480659af31911081207ba06d626aa282cdd0f9d4"
+	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3-2/immich-v3.4.3-2-bookworm-arm64.tar.gz"
+	arm64.sha256 = "f1a8c299f0ed42b9a60fe5e02c6a71a839d58cc01ced2f31663b6c457e6be921"
 
 	prefetch = false
 
 	[resources.sources.immich_prebuilt_trixie]
-	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3/immich-v3.4.3-trixie-amd64.tar.gz"
-	amd64.sha256 = "57cfee98bc0292e402b08cf4e85d78a62a16a71491232f5faf355d244d4945d0"
-	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3/immich-v3.4.3-trixie-arm64.tar.gz"
-	arm64.sha256 = "cada3ca9efb6519ca2c92b91ba33f485eb42cdb2c43b22d063c6ced8e0ac1791"
+	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3-2/immich-v3.4.3-2-trixie-amd64.tar.gz"
+	amd64.sha256 = "9bb53a4ceff44b25207f51f874518d883a16291bc61987ad6bb8a508f4a9e9a9"
+	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3-2/immich-v3.4.3-2-trixie-arm64.tar.gz"
+	arm64.sha256 = "d9cd00e5274c7f8e9232442a5bf4fc5fc6bd22601edce6cbb9eed1c888c410dc"
 
 	prefetch = false
 
@@ -121,14 +121,6 @@ ram.runtime = "2G"
 		echo "libdav1d6, libraw20";
 	fi
 	"""
-
-	[resources.apt.extras.jellyfin-ffmpeg]
-	# Version https://github.com/immich-app/immich/blob/main/mise.toml#L31
-	repo = "deb https://repo.jellyfin.org/debian __YNH_DEBIAN_VERSION__ main"
-	key = "https://repo.jellyfin.org/jellyfin_team.gpg.key"
-	packages = [
-		"jellyfin-ffmpeg7"
-	]
 
 	[resources.database]
 	type = "postgresql"

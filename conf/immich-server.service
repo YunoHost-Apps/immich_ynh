@@ -13,9 +13,8 @@ Restart=on-failure
 User=__APP__
 Group=__APP__
 WorkingDirectory=__INSTALL_DIR__/__APP__/app
-Environment="PATH=/usr/lib/jellyfin-ffmpeg/:__PATH_WITH_NODEJS__"
+Environment="PATH=__INSTALL_DIR__/ffmpeg:__PATH_WITH_NODEJS__"
 EnvironmentFile=__INSTALL_DIR__/__APP__/env
-
 ExecStart=__NODEJS_DIR__/node __INSTALL_DIR__/__APP__/app/dist/main
 
 SyslogIdentifier=__APP__-server
