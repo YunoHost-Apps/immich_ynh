@@ -112,7 +112,7 @@ ram.runtime = "2G"
 		"libaom3",
 		"libde265-0",
 		"libimagequant0",
-		"libwebpdemux2"
+		"libwebpmux3"
 	]
 	packages_from_raw_bash = """
 	if [[ $YNH_DEBIAN_VERSION == "trixie" ]]; then
