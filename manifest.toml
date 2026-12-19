@@ -105,13 +105,14 @@ ram.runtime = "2G"
 		"libgif7",
 		"libjpeg62-turbo",
 		"libpng16-16",
-		"libwebp7",
 		"libtiff6",
 		"libcgif0",
 		"liblcms2-2",
 		"libaom3",
 		"libde265-0",
 		"libimagequant0",
+		"libwebp7",
+		"libwebpdemux2",
 		"libwebpmux3"
 	]
 	packages_from_raw_bash = """
