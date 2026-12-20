@@ -7,7 +7,7 @@ name = "Immich"
 description.en = "Photo and video backup solution directly from your mobile phone"
 description.fr = "Sauvegarde de photos et de vidéos directement depuis votre mobile"
 
-version = "3.4.3-2~ynh1"
+version = "4.0.0-2~ynh1"
 
 maintainers = ["ewilly"]
 
@@ -45,18 +45,18 @@ ram.runtime = "2G"
 	[resources.sources]
 
 	[resources.sources.immich_prebuilt_bookworm]
-	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3-2/immich-v3.4.3-2-bookworm-amd64.tar.gz"
-	amd64.sha256 = "fb45639d65f5574a046d8df6480659af31911081207ba06d626aa282cdd0f9d4"
-	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3-2/immich-v3.4.3-2-bookworm-arm64.tar.gz"
-	arm64.sha256 = "f1a8c299f0ed42b9a60fe5e02c6a71a839d58cc01ced2f31663b6c457e6be921"
+	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.0-2/immich-v4.0.0-2-bookworm-amd64.tar.gz"
+	amd64.sha256 = "4ffc3700eba466203005459764b8cb4c4cd0f58df4b3f28cd31a58fe87df50b6"
+	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.0-2/immich-v4.0.0-2-bookworm-arm64.tar.gz"
+	arm64.sha256 = "83f0baa048865665b93ce964be96bd96d7bfa4698b5abe5db6771649698dac4c"
 
 	prefetch = false
 
 	[resources.sources.immich_prebuilt_trixie]
-	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3-2/immich-v3.4.3-2-trixie-amd64.tar.gz"
-	amd64.sha256 = "9bb53a4ceff44b25207f51f874518d883a16291bc61987ad6bb8a508f4a9e9a9"
-	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v3.4.3-2/immich-v3.4.3-2-trixie-arm64.tar.gz"
-	arm64.sha256 = "d9cd00e5274c7f8e9232442a5bf4fc5fc6bd22601edce6cbb9eed1c888c410dc"
+	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.0-2/immich-v4.0.0-2-trixie-amd64.tar.gz"
+	amd64.sha256 = "019da6e998726dd71e19c87b9f4b0fb24c55be0183bde93269115816076040b4"
+	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.0-2/immich-v4.0.0-2-trixie-arm64.tar.gz"
+	arm64.sha256 = "b10083aa987eeda87d0f69e38a6e20d6e02f7b7f47a5d9f1644e299c04ecc8c7"
 
 	prefetch = false
 
@@ -105,14 +105,15 @@ ram.runtime = "2G"
 		"libgif7",
 		"libjpeg62-turbo",
 		"libpng16-16",
-		"libwebp7",
 		"libtiff6",
 		"libcgif0",
 		"liblcms2-2",
 		"libaom3",
 		"libde265-0",
 		"libimagequant0",
-		"libwebpdemux2"
+		"libwebp7",
+		"libwebpdemux2",
+		"libwebpmux3"
 	]
 	packages_from_raw_bash = """
 	if [[ $YNH_DEBIAN_VERSION == "trixie" ]]; then
@@ -126,4 +127,4 @@ ram.runtime = "2G"
 	type = "postgresql"
 
 	[resources.nodejs]
-	version = "24.22.1"
+	version = "26.15.1"
