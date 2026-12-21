@@ -329,6 +329,7 @@ myynh_set_permissions() {
 
 	files_list=(
 		"$install_dir/ffmpeg"
+		"$install_dir/futo"
 		"$app_dir/start.sh"
 		"$app_dir/bin/start.sh"
 		"$app_dir/machine-learning/start.sh"
