@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2034,SC2155,SC2016,SC1091,SC2154
+#
 
 #=================================================
 # COMMON VARIABLES AND CUSTOM HELPERS
@@ -31,41 +35,6 @@ myynh_check_hardware() {
 	fi
 }
 
-# Install geonames
-mynh_install_geodata() {
-	# Definie local var
-	local tempdir
-
-	# Create the temporary directory
-	tempdir="$(mktemp -d)"
-	cd "$tempdir"
-
-	# Download files
-	curl -LO "https://download.geonames.org/export/dump/admin1CodesASCII.txt" 2>&1
-	curl -LO "https://download.geonames.org/export/dump/admin2Codes.txt" 2>&1
-	curl -LO "https://download.geonames.org/export/dump/cities500.zip" 2>&1
-	curl -LO "https://download.geonames.org/export/dump/countryInfo.txt" 2>&1
-	curl -LO "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson" 2>&1
-
-	# Prepare files
-	unzip "cities500.zip"
-
-	# Copy built files
-	mkdir -p "$app_dir/geodata/"
-	cp -a "admin1CodesASCII.txt" "$app_dir/geodata/"
-	cp -a "admin2Codes.txt" "$app_dir/geodata/"
-	cp -a "cities500.txt" "$app_dir/geodata/"
-	cp -a "countryInfo.txt" "$app_dir/geodata/"
-	cp -a "ne_10m_admin_0_countries.geojson" "$app_dir/geodata/"
-
-	# Update geodata-date
-	date --iso-8601=seconds | tr -d "\n" > "$app_dir/geodata/geodata-date.txt"
-
-	# Cleanup
-	cd -
-	ynh_safe_rm "$tempdir"
-}
-
 # Execute a psql command as root user
 # usage: myynh_execute_psql_as_root --sql=sql [--options=options] [--cluster=cluster] [--database=database]
 # | arg: -s, --sql=         - the SQL command to execute
@@ -96,7 +65,7 @@ myynh_execute_psql_as_root() {
 		database="--dbname=$database"
 	fi
 
-	LC_ALL=C sudo --user=postgres PGUSER=postgres PGPASSWORD="$(cat $PSQL_ROOT_PWD_FILE)" \
+	LC_ALL=C sudo --user=postgres PGUSER=postgres PGPASSWORD="$(cat "$PSQL_ROOT_PWD_FILE")" \
 		psql "$cluster" $options "$database" "$sql"
 }
 
@@ -318,7 +287,7 @@ myynh_dump_psql_db() {
 	ynh_handle_getopts_args "$@"
 	cluster="${cluster:-$db_cluster}"
 
-	sudo --user=postgres PGUSER=postgres PGPASSWORD="$(cat $PSQL_ROOT_PWD_FILE)" pg_dump --cluster="$cluster" --dbname="$app" > db.sql
+	sudo --user=postgres PGUSER=postgres PGPASSWORD="$(cat "$PSQL_ROOT_PWD_FILE")" pg_dump --cluster="$cluster" --dbname="$app" > db.sql
 }
 
 # Restore the database
@@ -359,6 +328,8 @@ myynh_set_permissions() {
 	chmod -R o-rwx "$install_dir"
 
 	files_list=(
+		"$install_dir/ffmpeg"
+		"$install_dir/futo"
 		"$app_dir/start.sh"
 		"$app_dir/bin/start.sh"
 		"$app_dir/machine-learning/start.sh"
@@ -368,6 +339,9 @@ myynh_set_permissions() {
 		if [ -f "$file" ]
 		then
 			chmod +x "$file"
+		elif [ -d "$file" ]
+		then
+			find "$file" -type f -exec chmod +x {} \;
 		fi
 	done
 
@@ -385,12 +359,14 @@ myynh_set_permissions() {
 	chmod u=rw,g=r,o= "/var/log/$app"
 
 	# Upgade user groups
-	if [ -n "$(getent group video)" ]
-	then
-		adduser --quiet "$app" video 2>&1
-	fi
-	if [ -n "$(getent group render)" ]
-	then
-		adduser --quiet "$app" render 2>&1
-	fi
+	groups_list=(
+		"video"
+		"render"
+	)
+	for group in "${groups_list[@]}"; do
+		if [ -n "$(getent group "$group")" ]
+		then
+			adduser --quiet "$app" "$group" 2>&1
+		fi
+	done
 }

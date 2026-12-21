@@ -1,4 +1,8 @@
 #!/bin/bash
+#
+# shellcheck shell=bash
+# shellcheck disable=SC2034,SC2155,SC2016,SC1091
+#
 
 #=================================================
 # IMPORT GENERIC HELPERS
@@ -55,6 +59,10 @@ then
 	ynh_app_setting_set --key=db_pwd --value="$(ynh_app_setting_get --key=psql_pwd)"
 	ynh_app_setting_delete --key=psql_pwd
 fi
+if ynh_app_upgrading_from_version_before 3.4.3-2~ynh1
+then
+	_ynh_apt autoremove --purge "jellyfin-ffmpeg7"
+fi
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
@@ -63,7 +71,6 @@ ynh_script_progression "Upgrading source files..."
 
 ynh_safe_rm "$install_dir"
 ynh_setup_source --source_id="immich_prebuilt_$YNH_DEBIAN_VERSION" --dest_dir="$install_dir"
-mynh_install_geodata
 
 #=================================================
 # UPDATE A POSTGRESQL DATABASE
