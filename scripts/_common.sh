@@ -35,41 +35,6 @@ myynh_check_hardware() {
 	fi
 }
 
-# Install geonames
-mynh_install_geodata() {
-	# Definie local var
-	local tempdir
-
-	# Create the temporary directory
-	tempdir="$(mktemp -d)"
-	cd "$tempdir" || exit
-
-	# Download files
-	curl -LO "https://download.geonames.org/export/dump/admin1CodesASCII.txt" 2>&1
-	curl -LO "https://download.geonames.org/export/dump/admin2Codes.txt" 2>&1
-	curl -LO "https://download.geonames.org/export/dump/cities500.zip" 2>&1
-	curl -LO "https://download.geonames.org/export/dump/countryInfo.txt" 2>&1
-	curl -LO "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson" 2>&1
-
-	# Prepare files
-	unzip "cities500.zip"
-
-	# Copy built files
-	mkdir -p "$app_dir/geodata/"
-	cp -a "admin1CodesASCII.txt" "$app_dir/geodata/"
-	cp -a "admin2Codes.txt" "$app_dir/geodata/"
-	cp -a "cities500.txt" "$app_dir/geodata/"
-	cp -a "countryInfo.txt" "$app_dir/geodata/"
-	cp -a "ne_10m_admin_0_countries.geojson" "$app_dir/geodata/"
-
-	# Update geodata-date
-	date --iso-8601=seconds | tr -d "\n" > "$app_dir/geodata/geodata-date.txt"
-
-	# Cleanup
-	cd - || exit
-	ynh_safe_rm "$tempdir"
-}
-
 # Execute a psql command as root user
 # usage: myynh_execute_psql_as_root --sql=sql [--options=options] [--cluster=cluster] [--database=database]
 # | arg: -s, --sql=         - the SQL command to execute
