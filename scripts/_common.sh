@@ -8,6 +8,9 @@
 # COMMON VARIABLES AND CUSTOM HELPERS
 #=================================================
 
+# Find the timezone of the server
+timezone=$(timedatectl show --value --property=Timezone)
+
 # Postgresql version
 psql_version=17
 db_cluster="$psql_version/main"
