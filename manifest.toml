@@ -7,7 +7,7 @@ name = "Immich"
 description.en = "Photo and video backup solution directly from your mobile phone"
 description.fr = "Sauvegarde de photos et de vidéos directement depuis votre mobile"
 
-version = "4.0.1~ynh1"
+version = "4.0.1-2~ynh1"
 
 maintainers = ["ewilly"]
 
@@ -45,18 +45,18 @@ ram.runtime = "2G"
 	[resources.sources]
 
 	[resources.sources.immich_prebuilt_bookworm]
-	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1/immich-v4.0.1-bookworm-amd64.tar.gz"
-	amd64.sha256 = "b64fb5c2bf5f1e5e244d359551be51146170189d82bde19f087f225f3d2868e0"
-	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1/immich-v4.0.1-bookworm-arm64.tar.gz"
-	arm64.sha256 = "de894cda3bca3dd243fae9220ff1fa56d79c1ca14a764cd98a45a2d3d45edea2"
+	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1-2/immich-v4.0.1-2-bookworm-amd64.tar.gz"
+	amd64.sha256 = "ce1df92100bf7fdf6406e26693ae859ba83837959bd9f5ecb73bdf868f01e115"
+	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1-2/immich-v4.0.1-2-bookworm-arm64.tar.gz"
+	arm64.sha256 = "3647994254b12578310e45e207fc0cb1dfa196d7b93d6298ee6abe5e0286cf49"
 
 	prefetch = false
 
 	[resources.sources.immich_prebuilt_trixie]
-	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1/immich-v4.0.1-trixie-amd64.tar.gz"
-	amd64.sha256 = "d1861368c5013b9e618b612a8a58dca15db3f24db784a2e4d60643dc844347f7"
-	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1/immich-v4.0.1-trixie-arm64.tar.gz"
-	arm64.sha256 = "6bf129edfc463e07ae78cec6466723c86536a15de8793b1bf7b80605a65d4b56"
+	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1-2/immich-v4.0.1-2-trixie-amd64.tar.gz"
+	amd64.sha256 = "1fe05ea5d856f00bc5fdab30ca8d842ce625354ecbbbd21b31342858326cbc6f"
+	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1-2/immich-v4.0.1-2-trixie-arm64.tar.gz"
+	arm64.sha256 = "f5f27b3489f34435c05ddee6a3c04583074cbf6c7e07f4d3835d3112cbc67d33"
 
 	prefetch = false
 
