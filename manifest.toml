@@ -96,31 +96,32 @@ ram.runtime = "2G"
 		"postgresql",
 		"redis-server",
 		"uuid-runtime",
-		"curl",
 		"unzip",
 		"pigz",
 		"libgl1",
 		"libglib2.0-0",
 		"libexpat1",
 		"libexif12",
-		"libgif7",
+		"liblcms2-2",
 		"libjpeg62-turbo",
 		"libpng16-16",
-		"libtiff6",
+		"libspng0",
+		"libgif7",
 		"libcgif0",
-		"liblcms2-2",
-		"libaom3",
-		"libde265-0",
 		"libimagequant0",
 		"libwebp7",
 		"libwebpdemux2",
-		"libwebpmux3"
+		"libwebpmux3",
+		"libtiff6",
+		"libopenjp2-7",
+		"librsvg2-2",
+		"libaom3",
+		"libde265-0"
 	]
-	packages_from_raw_bash = """
 	if [[ $YNH_DEBIAN_VERSION == "trixie" ]]; then
-		echo "libdav1d7, libraw23t64, postgresql-17-pgvector";
+		echo "libdav1d7, libraw23t64, postgresql-17-pgvector, libjxl0.11, libmagickcore-7.q16-10, libmagickwand-7.q16-10, libhwy1t64, liborc-0.4-0t64";
 	elif [[ $YNH_DEBIAN_VERSION == "bookworm" ]]; then
-		echo "libdav1d6, libraw20";
+		echo "libdav1d6, libraw20, libjxl0.7, libmagickcore-6.q16-6, libmagickwand-6.q16-6, libhwy1, liborc-0.4-0";
 	fi
 	"""
 
