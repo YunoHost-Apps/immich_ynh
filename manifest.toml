@@ -7,7 +7,7 @@ name = "Immich"
 description.en = "Photo and video backup solution directly from your mobile phone"
 description.fr = "Sauvegarde de photos et de vidéos directement depuis votre mobile"
 
-version = "4.0.0-3~ynh1"
+version = "4.0.1-2~ynh1"
 
 maintainers = ["ewilly"]
 
@@ -45,18 +45,18 @@ ram.runtime = "2G"
 	[resources.sources]
 
 	[resources.sources.immich_prebuilt_bookworm]
-	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.0-3/immich-v4.0.0-3-bookworm-amd64.tar.gz"
-	amd64.sha256 = "b7e7dd6697d608d3ff23b5bdf70b158aabe2bcba8baf6e2f944a92f2d3d97569"
-	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.0-3/immich-v4.0.0-3-bookworm-arm64.tar.gz"
-	arm64.sha256 = "2a0286f6509c2f137ba228a49ca0612f8213180b1ae539ad1c979d3729a1abe3"
+	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1-2/immich-v4.0.1-2-bookworm-amd64.tar.gz"
+	amd64.sha256 = "ce1df92100bf7fdf6406e26693ae859ba83837959bd9f5ecb73bdf868f01e115"
+	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1-2/immich-v4.0.1-2-bookworm-arm64.tar.gz"
+	arm64.sha256 = "3647994254b12578310e45e207fc0cb1dfa196d7b93d6298ee6abe5e0286cf49"
 
 	prefetch = false
 
 	[resources.sources.immich_prebuilt_trixie]
-	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.0-3/immich-v4.0.0-3-trixie-amd64.tar.gz"
-	amd64.sha256 = "50481f85979e2989e3d0321e7af2a96c2d5f44346191ad6952a7fafa4576f61d"
-	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.0-3/immich-v4.0.0-3-trixie-arm64.tar.gz"
-	arm64.sha256 = "50e77bcaf560bea4d2c95cc97342061a7b1aecc5e15b8ff8eeba6f63f5b9065c"
+	amd64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1-2/immich-v4.0.1-2-trixie-amd64.tar.gz"
+	amd64.sha256 = "1fe05ea5d856f00bc5fdab30ca8d842ce625354ecbbbd21b31342858326cbc6f"
+	arm64.url = "https://github.com/YunoHost-Apps/immich-build/releases/download/immich-v4.0.1-2/immich-v4.0.1-2-trixie-arm64.tar.gz"
+	arm64.sha256 = "f5f27b3489f34435c05ddee6a3c04583074cbf6c7e07f4d3835d3112cbc67d33"
 
 	prefetch = false
 
@@ -74,6 +74,7 @@ ram.runtime = "2G"
 	prefetch = true
 
 	[resources.system_user]
+	allow_email = true
 
 	[resources.install_dir]
 
@@ -95,31 +96,34 @@ ram.runtime = "2G"
 		"postgresql",
 		"redis-server",
 		"uuid-runtime",
-		"curl",
 		"unzip",
 		"pigz",
 		"libgl1",
 		"libglib2.0-0",
 		"libexpat1",
 		"libexif12",
-		"libgif7",
+		"liblcms2-2",
 		"libjpeg62-turbo",
 		"libpng16-16",
-		"libtiff6",
+		"libspng0",
+		"libgif7",
 		"libcgif0",
-		"liblcms2-2",
-		"libaom3",
-		"libde265-0",
 		"libimagequant0",
 		"libwebp7",
 		"libwebpdemux2",
-		"libwebpmux3"
+		"libwebpmux3",
+		"libtiff6",
+		"libopenjp2-7",
+		"librsvg2-2",
+		"libaom3",
+		"libde265-0",
+		"libopenexr-3-1-30"
 	]
 	packages_from_raw_bash = """
 	if [[ $YNH_DEBIAN_VERSION == "trixie" ]]; then
-		echo "libdav1d7, libraw23t64, postgresql-17-pgvector";
+		echo "libdav1d7, libraw23t64, postgresql-17-pgvector, libjxl0.11, libmagickcore-7.q16-10, libmagickwand-7.q16-10, libhwy1t64, liborc-0.4-0t64";
 	elif [[ $YNH_DEBIAN_VERSION == "bookworm" ]]; then
-		echo "libdav1d6, libraw20";
+		echo "libdav1d6, libraw20, libjxl0.7, libmagickcore-6.q16-6, libmagickwand-6.q16-6, libhwy1, liborc-0.4-0";
 	fi
 	"""
 
