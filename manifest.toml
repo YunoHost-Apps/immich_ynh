@@ -116,7 +116,8 @@ ram.runtime = "2G"
 		"libopenjp2-7",
 		"librsvg2-2",
 		"libaom3",
-		"libde265-0"
+		"libde265-0",
+		"libopenexr-3-1-30"
 	]
 	packages_from_raw_bash = """
 	if [[ $YNH_DEBIAN_VERSION == "trixie" ]]; then
