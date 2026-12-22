@@ -1,5 +1,5 @@
 ## General
-TZ=$(cat /etc/timezone)
+TZ=__TIMEZONE__
 IMMICH_VERSION=release
 NODE_ENV=production
 IMMICH_ALLOW_SETUP=true
